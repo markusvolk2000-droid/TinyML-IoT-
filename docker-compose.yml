@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  trainer:
+    image: tensorflow/tensorflow:2.15.0
+    volumes:
+      - .:/app
+    environment:
+      - TF_CPP_MIN_LOG_LEVEL=2
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    command: python train.py
